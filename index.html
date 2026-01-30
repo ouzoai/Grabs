@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$GRABS - Whoever GRABS Gets CRABS 🦀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bebas+Neue&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #E63946;
+            --accent-gold: #FFD700;
+            --dark-bg: #1a1a2e;
+            --neon-green: #39FF14;
+            --shadow-glow: rgba(230, 57, 70, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Righteous', cursive;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            color: white;
+        }
+
+        /* Animated grid background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(230, 57, 70, 0.1) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(230, 57, 70, 0.1) 2px, transparent 2px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        /* Money rain */
+        .money-rain {
+            position: fixed;
+            top: -100px;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .dollar {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear infinite;
+            opacity: 0.6;
+            color: var(--accent-gold);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .dollar:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+        .dollar:nth-child(2) { left: 25%; animation-duration: 10s; animation-delay: 2s; }
+        .dollar:nth-child(3) { left: 45%; animation-duration: 7s; animation-delay: 4s; }
+        .dollar:nth-child(4) { left: 65%; animation-duration: 9s; animation-delay: 1s; }
+        .dollar:nth-child(5) { left: 85%; animation-duration: 11s; animation-delay: 3s; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .logo-main {
+            font-family: 'Black Ops One', cursive;
+            font-size: clamp(4rem, 12vw, 9rem);
+            color: var(--primary-red);
+            text-shadow: 
+                0 0 20px var(--shadow-glow),
+                0 0 40px var(--shadow-glow),
+                4px 4px 0 #000,
+                8px 8px 0 rgba(0, 0, 0, 0.5);
+            letter-spacing: 8px;
+            animation: glitchTitle 5s ease-in-out infinite;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        @keyframes glitchTitle {
+            0%, 90%, 100% { 
+                transform: translate(0);
+                text-shadow: 
+                    0 0 20px var(--shadow-glow),
+                    0 0 40px var(--shadow-glow),
+                    4px 4px 0 #000;
+            }
+            92% { 
+                transform: translate(-5px, 2px);
+                text-shadow: 
+                    0 0 20px var(--neon-green),
+                    2px 2px 0 var(--neon-green);
+            }
+            94% { 
+                transform: translate(5px, -2px);
+                text-shadow: 
+                    0 0 20px var(--accent-gold),
+                    -2px -2px 0 var(--accent-gold);
+            }
+        }
+
+        .tagline {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            color: var(--accent-gold);
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.8),
+                3px 3px 0 #000;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #fff;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Crab Mascot */
+        .crab-showcase {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 80px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-30px) rotate(2deg); }
+        }
+
+        .crab-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 75%;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .crab-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Feature Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, rgba(230, 57, 70, 0.1), rgba(255, 215, 0, 0.05));
+            border: 3px solid var(--primary-red);
+            border-radius: 15px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.8s ease-out backwards;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 
+                0 20px 60px rgba(230, 57, 70, 0.4),
+                0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .feature-card:hover::before {
+            top: -75%;
+            left: -75%;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        .feature-title {
+            font-family: 'Black Ops One', cursive;
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #000;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary-red), #c92a2a);
+            border: 4px solid var(--accent-gold);
+            border-radius: 25px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 80px rgba(0, 0, 0, 0.5),
+                0 0 60px var(--shadow-glow);
+            animation: slideIn 1s ease-out 0.5s backwards;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        .cta-title {
+            font-family: 'Black Ops One', cursive;
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.8),
+                3px 3px 0 #000;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ticker-box {
+            display: inline-block;
+            background: #000;
+            color: var(--neon-green);
+            padding: 20px 50px;
+            border-radius: 100px;
+            font-family: 'Black Ops One', cursive;
+            font-size: 3rem;
+            letter-spacing: 8px;
+            border: 4px solid var(--neon-green);
+            box-shadow: 
+                0 0 20px var(--neon-green),
+                0 0 40px var(--neon-green),
+                inset 0 0 20px rgba(57, 255, 20, 0.2);
+            animation: tickerGlow 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes tickerGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px var(--neon-green),
+                    0 0 40px var(--neon-green),
+                    inset 0 0 20px rgba(57, 255, 20, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px var(--neon-green),
+                    0 0 60px var(--neon-green),
+                    inset 0 0 30px rgba(57, 255, 20, 0.4);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .ticker-box {
+                font-size: 2rem;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    
+    <div class="money-rain">
+        <div class="dollar">💵</div>
+        <div class="dollar">💰</div>
+        <div class="dollar">💵</div>
+        <div class="dollar">💰</div>
+        <div class="dollar">💵</div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1 class="logo-main">$GRABS</h1>
+            <p class="tagline">🦀 WHOEVER GRABS GETS CRABS 🦀</p>
+            <p class="subtitle">The Most Aggressive Memecoin on the Blockchain. Don't Just Hold. GRAB.</p>
+        </div>
+
+        <div class="crab-showcase">
+            <div class="crab-wrapper">
+                <svg class="crab-svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Main body -->
+                    <ellipse cx="250" cy="220" rx="110" ry="85" fill="#E63946" stroke="#000" stroke-width="5"/>
+                    
+                    <!-- Shell pattern -->
+                    <circle cx="250" cy="200" r="60" fill="#c92a2a" opacity="0.6"/>
+                    <circle cx="250" cy="220" r="45" fill="#FFD700" opacity="0.4"/>
+                    
+                    <!-- LEFT GRABBING CLAW - Extended -->
+                    <g class="left-claw">
+                        <!-- Arm -->
+                        <rect x="80" y="160" width="70" height="30" fill="#E63946" stroke="#000" stroke-width="4" rx="15" transform="rotate(-25 115 175)"/>
+                        
+                        <!-- Claw base -->
+                        <ellipse cx="70" cy="145" rx="45" ry="35" fill="#E63946" stroke="#000" stroke-width="4" transform="rotate(-40 70 145)"/>
+                        
+                        <!-- Top pincer -->
+                        <path d="M 50 130 L 25 100 L 30 95 L 55 120 L 58 125 Z" fill="#E63946" stroke="#000" stroke-width="4"/>
+                        <circle cx="25" cy="100" r="8" fill="#FFD700"/>
+                        
+                        <!-- Bottom pincer -->
+                        <path d="M 50 145 L 20 155 L 22 148 L 52 138 Z" fill="#E63946" stroke="#000" stroke-width="4"/>
+                        
+                        <!-- Dollar sign in claw -->
+                        <text x="40" y="135" font-family="Black Ops One" font-size="28" fill="#FFD700" stroke="#000" stroke-width="2">$</text>
+                    </g>
+                    
+                    <!-- RIGHT GRABBING CLAW - Extended -->
+                    <g class="right-claw">
+                        <!-- Arm -->
+                        <rect x="350" y="160" width="70" height="30" fill="#E63946" stroke="#000" stroke-width="4" rx="15" transform="rotate(25 385 175)"/>
+                        
+                        <!-- Claw base -->
+                        <ellipse cx="430" cy="145" rx="45" ry="35" fill="#E63946" stroke="#000" stroke-width="4" transform="rotate(40 430 145)"/>
+                        
+                        <!-- Top pincer -->
+                        <path d="M 450 130 L 475 100 L 470 95 L 445 120 L 442 125 Z" fill="#E63946" stroke="#000" stroke-width="4"/>
+                        <circle cx="475" cy="100" r="8" fill="#FFD700"/>
+                        
+                        <!-- Bottom pincer -->
+                        <path d="M 450 145 L 480 155 L 478 148 L 448 138 Z" fill="#E63946" stroke="#000" stroke-width="4"/>
+                        
+                        <!-- Dollar sign in claw -->
+                        <text x="445" y="135" font-family="Black Ops One" font-size="28" fill="#FFD700" stroke="#000" stroke-width="2">$</text>
+                    </g>
+                    
+                    <!-- Eyes - Aggressive look -->
+                    <g class="eyes">
+                        <ellipse cx="220" cy="200" rx="25" ry="30" fill="#fff" stroke="#000" stroke-width="4"/>
+                        <ellipse cx="220" cy="210" rx="18" ry="22" fill="#000"/>
+                        <circle cx="217" cy="203" r="6" fill="#fff"/>
+                        
+                        <ellipse cx="280" cy="200" rx="25" ry="30" fill="#fff" stroke="#000" stroke-width="4"/>
+                        <ellipse cx="280" cy="210" rx="18" ry="22" fill="#000"/>
+                        <circle cx="277" cy="203" r="6" fill="#fff"/>
+                    </g>
+                    
+                    <!-- Aggressive eyebrows -->
+                    <path d="M 195 185 L 235 195" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M 305 185 L 265 195" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+                    
+                    <!-- Mouth - Determined grin -->
+                    <path d="M 220 245 Q 250 255 280 245" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M 225 245 L 225 235 M 275 245 L 275 235" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+                    
+                    <!-- Legs -->
+                    <g class="legs">
+                        <rect x="185" y="275" width="12" height="60" fill="#E63946" stroke="#000" stroke-width="3" rx="6" transform="rotate(-15 191 275)"/>
+                        <rect x="210" y="280" width="12" height="65" fill="#E63946" stroke="#000" stroke-width="3" rx="6" transform="rotate(-8 216 280)"/>
+                        <rect x="240" y="285" width="12" height="65" fill="#E63946" stroke="#000" stroke-width="3" rx="6"/>
+                        <rect x="260" y="285" width="12" height="65" fill="#E63946" stroke="#000" stroke-width="3" rx="6"/>
+                        <rect x="288" y="280" width="12" height="65" fill="#E63946" stroke="#000" stroke-width="3" rx="6" transform="rotate(8 294 280)"/>
+                        <rect x="313" y="275" width="12" height="60" fill="#E63946" stroke="#000" stroke-width="3" rx="6" transform="rotate(15 319 275)"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">🤑</span>
+                <h3 class="feature-title">GRAB IT</h3>
+                <p class="feature-text">No hesitation. No second thoughts. When you see opportunity, you GRAB. That's the $GRABS mentality. First come, first moon.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">💎</span>
+                <h3 class="feature-title">CRAB IT</h3>
+                <p class="feature-text">Whoever GRABS gets CRABS. The phonetic play that started it all. Get your claws on those gains and never let go. Diamond pincers baby.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🚀</span>
+                <h3 class="feature-title">MOON IT</h3>
+                <p class="feature-text">Community-driven, meme-fueled, moon-bound. Join the most aggressive crab army in crypto. We don't sidewalk, we MOON WALK.</p>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h2 class="cta-title">READY TO GRAB?</h2>
+            <p class="cta-subtitle">Don't Be Left Behind. The Crabs Are Moving Fast.</p>
+            <div class="ticker-box">$GRABS</div>
+        </div>
+    </div>
+
+    <style>
+        /* Claw grabbing animation */
+        @keyframes grabLeft {
+            0%, 100% { 
+                transform: rotate(-25deg) translateX(0);
+            }
+            50% { 
+                transform: rotate(-35deg) translateX(-10px);
+            }
+        }
+
+        @keyframes grabRight {
+            0%, 100% { 
+                transform: rotate(25deg) translateX(0);
+            }
+            50% { 
+                transform: rotate(35deg) translateX(10px);
+            }
+        }
+
+        .left-claw {
+            animation: grabLeft 1.5s ease-in-out infinite;
+            transform-origin: 115px 175px;
+        }
+
+        .right-claw {
+            animation: grabRight 1.5s ease-in-out infinite;
+            transform-origin: 385px 175px;
+        }
+
+        /* Eyes intense stare */
+        @keyframes stare {
+            0%, 90%, 100% { transform: scale(1); }
+            95% { transform: scale(0.95, 0.3); }
+        }
+
+        .eyes {
+            animation: stare 6s ease-in-out infinite;
+        }
+    </style>
+</body>
+</html>
